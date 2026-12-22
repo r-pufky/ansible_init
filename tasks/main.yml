@@ -62,3 +62,21 @@
   when: init_flg_ssh
   ansible.builtin.include_role:
     name: 'r_pufky.deb.ssh'
+
+- name: 'Cloud-init | set /etc/cloud'
+  when: init_flg_cloud
+  ansible.builtin.file:
+    path: '/etc/cloud'
+    state: 'directory'
+    owner: 'root'
+    group: 'root'
+    mode: '0755'
+
+- name: 'Cloud-init'
+  ansible.builtin.file:
+    path: '/etc/cloud/cloud-init.disabled'
+    state: '{{ "touch" if init_flg_cloud else "absent" }}'
+    owner: root
+    group: root
+    mode: "0644"
+  changed_when: false

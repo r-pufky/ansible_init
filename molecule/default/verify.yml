@@ -3,7 +3,20 @@
   hosts: 'all'
   gather_facts: false
   tasks:
-    # Only check for runtime errors as all tasks are included roles.
+    - name: 'Verify | test | /etc/cloud/cloud-init.disabled'
+      ansible.builtin.include_role:
+        name: 'r_pufky.data.test'
+        tasks_from: 'file.yml'
+      vars:
+        test_name: 'Verify | test | /etc/cloud/cloud-init.disabled'
+        test_file: '/etc/cloud/cloud-init.disabled'
+        test_owner: 'root'
+        test_group: 'root'
+        test_mode: '0644'
+        test_state: 'file'
+        test_diff: true
+
+    # Only check for runtime errors as all other tasks are included roles.
     - name: 'Verify | TEST CASES PASSED ✔'
       ansible.builtin.debug:
         msg: '✔ TEST CASES PASSED'

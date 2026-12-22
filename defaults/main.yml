@@ -22,6 +22,9 @@ init_flg_users: true
 # 5. Enable SSH/SSHD management? Default: True.
 init_flg_ssh: true
 
+# 6. Touch /etc/cloud/cloud-init.disabled? Default: False (removes file).
+init_flg_cloud: false
+
 ###############################################################################
 # Accounts
 ###############################################################################

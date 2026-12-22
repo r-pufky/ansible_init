@@ -23,6 +23,7 @@ provisioner:
     group_vars:
       all:
         init_flg_msg_provision: false
+        init_flg_cloud: true
         users_group_ansible:
           name: 'ansible'
           gid: 900

@@ -43,6 +43,7 @@ Tasks are gated by feature flags and executed in the following order.
   3    | init_flg_packages      | Install minimum ansible packages.
   4    | init_flg_users         | Provision system accounts.
   5    | init_flg_ssh           | Configure SSH/SSHD.
+  5    | init_flg_cloud         | Toggle /etc/cloud/cloud-init.disable.
 
 ### Example Playbooks
 
